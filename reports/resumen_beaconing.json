@@ -1,0 +1,117 @@
+{
+  "organization": "Banco Caribe Digital (Entorno Sintético RFC 5737)",
+  "seed": 42,
+  "telemetry": {
+    "total_netflow_records": 17878,
+    "normal_flows": 13513,
+    "benign_periodic_flows": 2159,
+    "c2_beacon_flows": 2206,
+    "total_dns_records": 6000,
+    "evaluated_netflow_pairs": 197,
+    "allowlisted_periodic_pairs": 5
+  },
+  "detections": {
+    "c2_beacons_flagged": 3,
+    "c2_beacon_alerts": [
+      {
+        "src_ip": "192.0.2.41",
+        "dst_ip": "198.51.100.201",
+        "dst_port": 443,
+        "connections": 1439,
+        "mean_interval_s": 60.04,
+        "interval_cv": 0.0287,
+        "iqr_interval_s": 2.97,
+        "bytes_cv": 0.0611,
+        "beacon_score": 92.47,
+        "severity": "CRITICAL",
+        "mitre_technique": "T1071.001"
+      },
+      {
+        "src_ip": "192.0.2.88",
+        "dst_ip": "203.0.113.144",
+        "dst_port": 8443,
+        "connections": 288,
+        "mean_interval_s": 299.82,
+        "interval_cv": 0.0599,
+        "iqr_interval_s": 32.11,
+        "bytes_cv": 0.0683,
+        "beacon_score": 87.06,
+        "severity": "CRITICAL",
+        "mitre_technique": "T1071.001"
+      },
+      {
+        "src_ip": "192.0.2.115",
+        "dst_ip": "198.51.100.233",
+        "dst_port": 80,
+        "connections": 479,
+        "mean_interval_s": 180.13,
+        "interval_cv": 0.0653,
+        "iqr_interval_s": 18.57,
+        "bytes_cv": 0.1425,
+        "beacon_score": 83.16,
+        "severity": "HIGH",
+        "mitre_technique": "T1071.001"
+      }
+    ],
+    "dga_hosts_flagged": 2,
+    "dga_unique_domains_flagged": 836,
+    "dga_infected_hosts": [
+      {
+        "src_ip": "192.0.2.88",
+        "total_queries": 571,
+        "nxdomain_queries": 408,
+        "nxdomain_ratio": 0.7145,
+        "suspicious_domains": 426,
+        "suspicious_queries": 426,
+        "mean_dga_score": 78.06,
+        "max_dga_score": 98.23,
+        "severity": "HIGH",
+        "mitre_technique": "T1568.002"
+      },
+      {
+        "src_ip": "192.0.2.132",
+        "total_queries": 598,
+        "nxdomain_queries": 422,
+        "nxdomain_ratio": 0.7057,
+        "suspicious_domains": 410,
+        "suspicious_queries": 410,
+        "mean_dga_score": 78.5,
+        "max_dga_score": 99.11,
+        "severity": "HIGH",
+        "mitre_technique": "T1568.002"
+      }
+    ]
+  },
+  "evaluation": {
+    "beaconing_pairs": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 199,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "fpr": 0.0
+    },
+    "dga_queries": {
+      "tp": 836,
+      "fp": 0,
+      "fn": 64,
+      "tn": 5100,
+      "precision": 1.0,
+      "recall": 0.9289,
+      "f1_score": 0.9631,
+      "fpr": 0.0
+    },
+    "dga_hosts": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 34,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "fpr": 0.0
+    }
+  }
+}
